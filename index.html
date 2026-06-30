@@ -98,3 +98,777 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:#001927;}
 .metric-card{background:#fff;border:1px solid #D6DBDE;border-radius:16px;padding:24px;cursor:pointer;display:flex;flex-direction:column;gap:16px;min-height:188px;transition:border-color .15s,box-shadow .15s,transform .15s;}
 .metric-card:hover{border-color:#00DBFF;box-shadow:0 8px 22px rgba(0,34,51,0.09);transform:translateY(-2px);}
 .metric-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.abbr-tag{display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:#eceeef;color:#596B7A;font-weight:700;font-size:14px;letter-spacing:-0.01em;}
+.dim-pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;}
+.metric-card-name{font-size:16px;font-weight:700;color:#002233;line-height:24px;}
+.metric-card-desc{font-size:14px;line-height:21px;color:#405466;margin-top:8px;}
+.metric-card-bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;}
+.meta-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.meta-pill{font-size:12px;font-weight:500;color:#596B7A;background:#ECEEEF;padding:4px 9px;border-radius:999px;}
+.see-detail{font-size:12px;font-weight:700;color:#0077B2;white-space:nowrap;}
+
+/* DETAIL */
+.back-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#0077B2;font-weight:700;font-size:14px;margin-bottom:24px;background:none;border:none;font-family:'DM Sans',sans-serif;}
+.detail-header{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+.detail-abbr-badge{min-width:64px;height:64px;padding:0 14px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#B2F4FF;color:#0077B2;font-weight:700;font-size:16px;flex-shrink:0;}
+.detail-meta{flex:1;min-width:240px;}
+.detail-title{font-size:28px;line-height:36px;font-weight:700;color:#002233;letter-spacing:-0.01em;}
+.detail-short{font-size:16px;line-height:24px;color:#405466;margin-top:8px;}
+.detail-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.heart-badge-pill{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;}
+.type-pill{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:500;background:#ECEEEF;color:#405466;}
+
+/* TABS */
+.tabs{display:flex;gap:32px;border-bottom:1px solid #D6DBDE;margin-top:64px;overflow-x:auto;}
+.tab-btn{padding:12px 2px;font-size:16px;font-family:'DM Sans',sans-serif;border:none;border-bottom:3px solid transparent;background:none;cursor:pointer;white-space:nowrap;transition:color .15s;}
+.tab-btn.active{font-weight:700;color:#0077B2;border-bottom-color:#00DBFF;}
+.tab-btn:not(.active){font-weight:500;color:#596B7A;}
+
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* CONTEXTO TAB */
+.contexto-panel{padding-top:64px;width:100%;}
+.section-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0077B2;}
+.section-label-mt{margin-top:32px;}
+.tip-box{margin-top:16px;background:#E6FBFF;border-left:3px solid #00DBFF;padding:16px;border-radius:8px;width:100%;display:flex;align-items:flex-start;gap:12px;}
+.tip-text{font-size:14px;line-height:22px;color:#0c5a73;font-weight:700;}
+
+.heart-context{display:flex;align-items:center;gap:16px;margin-top:40px;}
+.heart-context-badge{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;}
+.heart-context-name{font-size:16px;font-weight:700;color:#002233;}
+.heart-context-pt{font-size:14px;color:#596B7A;}
+.heart-context-meaning{font-size:16px;line-height:26px;color:#283e4d;margin-top:16px;}
+.heart-why-box{margin-top:16px;background:#F5F7F8;border-radius:12px;padding:16px;}
+.heart-why-label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#0077B2;margin-bottom:8px;}
+.heart-why-text{font-size:14px;line-height:24px;color:#283e4d;}
+
+/* FAIXAS TAB */
+.faixas-panel{padding-top:64px;display:flex;flex-direction:column;gap:40px;}
+.range-table{border:1px solid #E5E8EA;border-radius:12px;overflow:hidden;}
+.range-table-head{display:grid;grid-template-columns:1fr 1fr;background:#002233;}
+.range-table-head-cell{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#00DBFF;padding:14px 24px;}
+.range-row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #E5E8EA;}
+.range-label{font-size:16px;font-weight:700;color:#002233;padding:16px 24px;}
+.range-val{font-size:16px;color:#405466;padding:16px 24px;font-family:'DM Mono',ui-monospace,monospace;}
+
+.range-note{background:#FFF9E8;border:1px solid #F2DFA0;border-radius:12px;padding:20px 24px;display:flex;align-items:flex-start;gap:16px;}
+.range-note-text{font-size:15px;line-height:24px;color:#6b4e00;}
+
+.interpret-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+.interpret-low{border-left:3px solid #E60F57;padding:8px 0 8px 20px;}
+.interpret-high{border-left:3px solid #0AAF54;padding:8px 0 8px 20px;}
+.interpret-title{font-size:16px;font-weight:700;color:#002233;}
+.interpret-text{font-size:16px;line-height:27px;color:#405466;margin-top:10px;white-space:pre-line;}
+
+.business-list{display:flex;flex-direction:column;gap:20px;}
+.business-item{display:flex;gap:16px;align-items:flex-start;}
+.business-label{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;color:#002233;padding:6px 10px;border-radius:6px;white-space:nowrap;min-width:100px;text-align:center;flex-shrink:0;background:#00DBFF;margin-top:2px;}
+.business-text{font-size:16px;line-height:27px;color:#405466;}
+
+.market-alert{background:#fff;border:1px solid #E5E8EA;border-left:4px solid #F5B82E;border-radius:12px;padding:20px 24px;display:flex;align-items:flex-start;gap:16px;}
+.market-alert-title{font-size:16px;font-weight:700;color:#002233;}
+.market-alert-text{font-size:14px;line-height:22px;color:#002233;margin-top:4px;}
+
+/* FORMULA TAB */
+.formula-panel{padding-top:32px;}
+.formula-box{background:#002233;border-radius:12px;padding:24px;}
+.formula-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#00DBFF;margin-bottom:8px;}
+.formula-code{font-family:'DM Mono',ui-monospace,monospace;font-size:16px;line-height:28px;color:#fff;}
+.formula-note{margin-top:16px;background:#F5F7F8;border-radius:12px;padding:16px;}
+.formula-note-text{font-size:14px;line-height:23px;color:#283e4d;}
+.vars-title{font-size:16px;font-weight:700;color:#002233;margin:32px 0 16px;}
+.vars-list{display:flex;flex-direction:column;gap:8px;}
+.var-row{display:flex;gap:16px;align-items:baseline;}
+.var-sym{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;color:#002233;padding:5px;border-radius:6px;white-space:nowrap;min-width:108px;text-align:center;flex-shrink:0;background:#00DBFF;}
+.var-desc{font-size:16px;line-height:22px;color:#405466;}
+
+/* TEMPLATES */
+.templates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:32px;}
+.template-card{background:#fff;border:1px solid #D6DBDE;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;}
+.template-card-header{display:flex;align-items:center;gap:16px;}
+.template-icon-wrap{width:48px;height:48px;border-radius:12px;background:#B2F4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.template-card-name{font-size:16px;font-weight:700;color:#002233;}
+.template-card-badge{font-size:12px;font-weight:700;color:#7F8D99;letter-spacing:.03em;}
+.template-desc{font-size:14px;line-height:22px;color:#405466;flex:1;}
+.template-helper{display:inline-flex;align-items:center;gap:8px;color:#6E00C5;font-size:14px;font-weight:700;text-decoration:none;}
+.template-helper:hover{text-decoration:underline;}
+.template-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#00DBFF;color:#002233;font-weight:700;font-size:16px;padding:16px;border-radius:8px;text-decoration:none;transition:background .15s;}
+.template-cta:hover{background:#66EBFF;}
+.template-tip{margin-top:24px;background:#F5F7F8;border-radius:12px;padding:16px 24px;}
+.template-tip-text{font-size:14px;line-height:22px;color:#405466;}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:80px 0;color:#7F8D99;font-size:16px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="navigate('home')">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M27.9909 16.5681C27.8442 17.1213 27.498 17.6234 26.9893 18.0174C25.5632 19.123 23.991 20.0991 22.3151 20.9169C20.64 21.7357 18.8543 22.3995 17.0094 22.8905C16.6813 22.9773 16.3425 23.0215 15.9995 23.0215C15.6574 23.0215 15.3177 22.9773 14.9905 22.8905C13.1447 22.3995 11.36 21.7357 9.68479 20.9169C8.00887 20.0991 6.43678 19.123 5.01059 18.0174C4.5011 17.6234 4.15496 17.1213 4.00907 16.5681H4.00814C3.91091 16.1962 3.91091 15.8038 4.00814 15.432H4.00907C4.15496 14.8779 4.5011 14.3766 5.01059 13.9826C6.43678 12.8771 8.00887 11.901 9.68479 11.0831C11.36 10.2644 13.1447 9.60064 14.9905 9.10869C15.3177 9.02272 15.6574 8.97845 15.9995 8.97845C16.3425 8.97845 16.6813 9.02272 17.0094 9.10869C18.8543 9.60064 20.64 10.2644 22.3151 11.0831C23.991 11.901 25.5632 12.8771 26.9893 13.9826C27.498 14.3766 27.8442 14.8779 27.9909 15.432C28.0891 15.8038 28.0891 16.1962 27.9909 16.5681ZM28.3512 6.69771C28.1871 6.07733 27.7939 5.51648 27.2391 5.08672C24.3348 2.83403 20.8791 1.1472 17.1198 0.145597C16.7555 0.0485306 16.3779 0 15.9995 0C15.6219 0 15.2444 0.0485306 14.88 0.145597C11.1201 1.1472 7.66511 2.83403 4.76086 5.08672C4.206 5.51648 3.81203 6.07733 3.64877 6.69771C3.21595 8.33344 3 10.0006 3 11.667V12.7427V15.9996V19.2574V20.3323C3 21.9995 3.21595 23.6667 3.64877 25.3015C3.81203 25.9228 4.206 26.4828 4.76086 26.9134C7.66511 29.1652 11.1201 30.8528 14.88 31.8545C15.2444 31.9515 15.6219 32 15.9995 32C16.3779 32 16.7555 31.9515 17.1198 31.8545C20.8791 30.8528 24.3348 29.1652 27.2391 26.9134C27.7939 26.4828 28.1871 25.9228 28.3512 25.3015C28.784 23.6667 29 21.9995 29 20.3323V19.2574V15.9996V12.7427V11.667C29 10.0006 28.784 8.33344 28.3512 6.69771Z" fill="#00DBFF"></path></svg>
+      <span>MÉTRICAS DE DESIGN</span>
+    </a>
+  </nav>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <button class="nav-item active" id="nav-home" onclick="navigate('home')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 9.2V21h6v-7h4v7h6V9.2L12 3z" fill="currentColor"></path></svg>
+      Home
+    </button>
+    <button class="nav-item" id="nav-metrics" onclick="navigate('metrics')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 9.5h3V20H5V9.5zM10.5 4h3v16h-3V4zM16 12.5h3V20h-3v-7.5z" fill="currentColor"></path></svg>
+      Métricas
+    </button>
+    <button class="nav-item" id="nav-templates" onclick="navigate('templates')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-4-5V3.5L17.5 9H12z" fill="currentColor"></path></svg>
+      Templates
+    </button>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content" id="main-content">
+    <div class="content-inner">
+
+      <!-- ===== HOME ===== -->
+      <div class="view active" id="view-home">
+        <div class="eyebrow">HUB DE MÉTRICAS</div>
+        <h1 class="page-title">Métricas de Design</h1>
+        <p class="body-lg" style="margin-top:16px;">Um lugar para consultar o que medir, por que medir e como medir a experiência dos nossos produtos.</p>
+        <p class="body-lg">Padronizamos definições, fórmulas e faixas de referência para que toda decisão de design fale a mesma língua.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="navigate('metrics')">Explorar métricas</button>
+          <button class="btn-secondary" onclick="navigate('templates')">Baixar templates</button>
+        </div>
+
+        <div class="section-80">
+          <div class="eyebrow">Contexto estratégico</div>
+          <h2 class="section-title">Por que medir no pós-delivery</h2>
+          <p class="body-lg" style="margin-top:16px;">No mercado atual de alta performance, "o design termina quando o problema é resolvido, não quando o Figma é entregue". A maturidade profissional exige que o acompanhamento seja multidisciplinar. O papel do Designer no pós-delivery é definir as metas centradas no usuário e monitorar sinais qualitativos para iterações, quando necessário.</p>
+          <div class="process-panel">
+            <div class="process-panel-header">
+              <div class="bulb-circle">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z" fill="#0077B2"></path></svg>
+              </div>
+              <div style="font-size:20px;font-weight:700;color:#002233;">O processo ideal</div>
+            </div>
+            <div class="process-list">
+              <div class="process-item"><span class="process-dot">•</span><span><b style="color:#0077B2;">Playbook de métricas:</b> material de apoio e direcionadores claros</span></div>
+              <div class="process-item"><span class="process-dot">•</span><span><b style="color:#0077B2;">Centralização de dados:</b> organização das informações por projeto.</span></div>
+              <div class="process-item"><span class="process-dot">•</span><span><b style="color:#0077B2;">Checkpoints no planejamento:</b> lembretes de marcos e datas finais.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="eyebrow">Quando usar</div>
+          <div class="grid-auto">
+            <div class="when-card">
+              <div class="when-card-title">No discovery</div>
+              <div class="when-card-desc">Para escolher quais métricas vão indicar que o problema foi resolvido.</div>
+            </div>
+            <div class="when-card">
+              <div class="when-card-title">Antes de um lançamento</div>
+              <div class="when-card-desc">Para definir metas e faixas de sucesso e falha com antecedência.</div>
+            </div>
+            <div class="when-card">
+              <div class="when-card-title">No acompanhamento</div>
+              <div class="when-card-desc">Para ler resultados pós-entrega e decidir os próximos passos.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="eyebrow">Como usar</div>
+          <h2 class="section-title">Objetivos → Métricas</h2>
+          <p class="body-lg" style="margin-top:16px;">O processo que dá origem ao HEART. Preencha primeiro o objetivo, depois o sinal observável, por fim a métrica.</p>
+          <p class="body-lg"><b>Assim a métrica nasce de uma pergunta de design, não o contrário.</b></p>
+          <div class="grid-auto">
+            <div class="gsm-card">
+              <div class="gsm-header"><div class="gsm-badge">1</div><div class="gsm-title">Goals · Objetivos</div></div>
+              <div class="gsm-desc">Defina o que sucesso significa em cada dimensão.</div>
+            </div>
+            <div class="gsm-card">
+              <div class="gsm-header"><div class="gsm-badge">2</div><div class="gsm-title">Signals · Sinais</div></div>
+              <div class="gsm-desc">Identifique comportamentos ou atitudes observáveis que indicam progresso rumo ao objetivo.</div>
+            </div>
+            <div class="gsm-card">
+              <div class="gsm-header"><div class="gsm-badge">3</div><div class="gsm-title">Metrics · Métricas</div></div>
+              <div class="gsm-desc">Traduza cada sinal em um número acompanhável, com fonte de dado e meta clara.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="eyebrow">Framework</div>
+          <h2 class="section-title">HEART: Cinco dimensões da experiência</h2>
+          <p class="body-lg" style="margin-top:16px;">Criado pelo Google e utilizado neste documento para categorizar e planejar o acompanhamento das métricas no projeto, o HEART ajuda a sair de métricas genéricas e a escolher o que realmente importa medir.</p>
+          <p class="body-lg">Cada dimensão responde a uma pergunta sobre a qualidade da experiência. <b>Você não precisa usar todas — escolha as que respondem às perguntas do seu projeto.</b></p>
+          <div class="grid-auto-5">
+            <div class="heart-card">
+              <div class="heart-badge" style="background:#EDD6FF;color:#6E00C5;">H</div>
+              <div class="heart-name">Happiness</div>
+              <div class="heart-sub">Satisfação</div>
+              <div class="heart-desc">As pessoas estão satisfeitas e percebem valor?</div>
+            </div>
+            <div class="heart-card">
+              <div class="heart-badge" style="background:#B2F4FF;color:#0077B2;">E</div>
+              <div class="heart-name">Engagement</div>
+              <div class="heart-sub">Engajamento</div>
+              <div class="heart-desc">Com que profundidade e frequência usam o produto?</div>
+            </div>
+            <div class="heart-card">
+              <div class="heart-badge" style="background:#D6FAE8;color:#087A3A;">A</div>
+              <div class="heart-name">Adoption</div>
+              <div class="heart-sub">Adoção</div>
+              <div class="heart-desc">Novos usuários adotam o produto ou a feature?</div>
+            </div>
+            <div class="heart-card">
+              <div class="heart-badge" style="background:#FFF3D0;color:#A06800;">R</div>
+              <div class="heart-name">Retention</div>
+              <div class="heart-sub">Retenção</div>
+              <div class="heart-desc">As pessoas continuam voltando ao longo do tempo?</div>
+            </div>
+            <div class="heart-card">
+              <div class="heart-badge" style="background:#fcccf0;color:#6b0b4f;">T</div>
+              <div class="heart-name">Task Success</div>
+              <div class="heart-sub">Sucesso na tarefa</div>
+              <div class="heart-desc">Concluem tarefas com eficiência e sem erros?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== METRICS ===== -->
+      <div class="view" id="view-metrics">
+        <div class="eyebrow">Biblioteca</div>
+        <h1 class="page-title">Métricas de Design</h1>
+        <p class="body-lg" style="margin-top:16px;">As principais métricas que usamos para medir a experiência.</p>
+        <p class="body-lg">Filtre por dimensão do HEART e abra um card para ver contexto, tipo, faixas de referência e fórmula.</p>
+
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z" fill="#7F8D99"></path></svg>
+            <input type="text" class="search-input" id="search-input" placeholder="Buscar por nome" oninput="filterMetrics()">
+          </div>
+          <div class="filter-wrap">
+            <svg class="funnel" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5h16M7 12h10M10 19h4" stroke="#596B7A" stroke-width="2" stroke-linecap="round"></path></svg>
+            <select class="filter-select" id="filter-select" onchange="filterMetrics()">
+              <option value="all">Todas as categorias</option>
+              <option value="Happiness">Happiness</option>
+              <option value="Engagement">Engagement</option>
+              <option value="Adoption">Adoption</option>
+              <option value="Retention">Retention</option>
+              <option value="Task Success">Task Success</option>
+            </select>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 10l5 5 5-5z" fill="#596B7A"></path></svg>
+          </div>
+        </div>
+
+        <div class="metrics-grid" id="metrics-grid"></div>
+      </div>
+
+      <!-- ===== DETAIL ===== -->
+      <div class="view" id="view-detail">
+        <button class="back-btn" onclick="navigate('metrics')">
+          <span style="font-size:16px;line-height:1;">←</span> Voltar para métricas
+        </button>
+        <div class="detail-header">
+          <div class="detail-abbr-badge" id="detail-abbr"></div>
+          <div class="detail-meta">
+            <h1 class="detail-title" id="detail-name"></h1>
+            <p class="detail-short" id="detail-short"></p>
+            <div class="detail-pills" id="detail-pills"></div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('contexto', this)">Contexto</button>
+          <button class="tab-btn" onclick="switchTab('faixas', this)">Base de referência</button>
+          <button class="tab-btn" onclick="switchTab('formula', this)">Fórmula</button>
+        </div>
+
+        <!-- Contexto -->
+        <div class="tab-panel active" id="tab-contexto">
+          <div class="contexto-panel">
+            <div class="section-label">O que é</div>
+            <p class="body-lg" style="margin-top:8px;" id="ctx-context"></p>
+            <div class="section-label section-label-mt">Como e quando usar</div>
+            <p class="body-lg" style="margin-top:8px;width:100%;" id="ctx-howwhen"></p>
+            <div class="tip-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:1px;"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z" fill="#0077B2"></path></svg>
+              <span class="tip-text">Dica: combine com uma métrica de outra dimensão do HEART para enxergar trade-offs — por exemplo, ganhar velocidade sem perder satisfação.</span>
+            </div>
+            <div class="heart-context" id="ctx-heart-row">
+              <div class="heart-context-badge" id="ctx-heart-badge"></div>
+              <div>
+                <div class="heart-context-name" id="ctx-heart-name"></div>
+                <div class="heart-context-pt" id="ctx-heart-pt"></div>
+              </div>
+            </div>
+            <p class="heart-context-meaning" id="ctx-heart-meaning"></p>
+            <div class="heart-why-box">
+              <div class="heart-why-label">Por que esta métrica entra aqui</div>
+              <p class="heart-why-text" id="ctx-heart-why"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Faixas -->
+        <div class="tab-panel" id="tab-faixas">
+          <div class="faixas-panel" id="faixas-content"></div>
+        </div>
+
+        <!-- Fórmula -->
+        <div class="tab-panel" id="tab-formula">
+          <div class="formula-panel">
+            <div class="formula-box">
+              <div class="formula-label">Fórmula</div>
+              <div class="formula-code" id="formula-code"></div>
+            </div>
+            <div class="formula-note" id="formula-note-box" style="display:none;">
+              <p class="formula-note-text" id="formula-note-text"></p>
+            </div>
+            <div class="vars-title">Variáveis</div>
+            <div class="vars-list" id="vars-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TEMPLATES ===== -->
+      <div class="view" id="view-templates">
+        <div class="eyebrow">Materiais</div>
+        <h1 class="page-title">Templates</h1>
+        <p class="body-lg" style="margin-top:16px;">Documentos prontos para padronizar a definição e o acompanhamento de métricas. Baixe, duplique e preencha por projeto.</p>
+
+        <div class="templates-grid">
+          <div class="template-card">
+            <div class="template-card-header">
+              <div class="template-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 38 57" fill="none"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#0077B2"></path><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0077B2"></path><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#0077B2"></path><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#0077B2"></path><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#0077B2"></path></svg>
+              </div>
+              <div>
+                <div class="template-card-name">Framework HEART</div>
+                <div class="template-card-badge">FIGJAM</div>
+              </div>
+            </div>
+            <p class="template-desc">Estrutura Goals → Signals → Metrics e detalhamento por métrica para definir, antes do projeto, o que será medido em cada dimensão.</p>
+            <a href="https://www.figma.com/board/heBMZhONS3u2Tcc7x1fu92/HEART-Framework?node-id=0-1&p=f&t=iIE1aX3c9TbqxxsE-0" target="_blank" rel="noopener noreferrer" class="template-cta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z" fill="#002233"></path></svg>
+              Usar no FigJam
+            </a>
+          </div>
+
+          <div class="template-card">
+            <div class="template-card-header">
+              <div class="template-icon-wrap">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-4-5V3.5L17.5 9H12z" fill="#0077B2"></path></svg>
+              </div>
+              <div>
+                <div class="template-card-name">Follow-up de entrega</div>
+                <div class="template-card-badge">GOOGLE DOCS</div>
+              </div>
+            </div>
+            <p class="template-desc">Template para acompanhar os resultados de UX após o lançamento: o que foi entregue, quais métricas mexeram e quais aprendizados guiam os próximos passos.</p>
+            <a href="https://docs.google.com/document/d/1Fk4TnJ-HiC4IFh8AXjKTbm2klqt_PrnLR_st1UKQmfw/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="template-helper">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z" fill="#6E00C5"></path></svg>
+              veja um exemplo preenchido!
+            </a>
+            <a href="https://docs.google.com/document/d/1hnMcLNkMMEaeq9uQuJ6D_-IwpExI5iBR6YsbXosj5yY/edit?tab=t.0#heading=h.5yd87mgy4u1v" target="_blank" rel="noopener noreferrer" class="template-cta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z" fill="#002233"></path></svg>
+              Usar template
+            </a>
+          </div>
+        </div>
+
+        <div class="template-tip">
+          <span class="template-tip-text">Os templates seguem o mesmo vocabulário do oráculo. Para preencher a coluna de métricas, consulte a aba <strong style="color:#0077B2;">Métricas</strong> e copie fórmula e faixas de referência de cada card.</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+
+const DIM = {
+  'Happiness':    { label:'Happiness',    pt:'Satisfação',        bg:'#EDD6FF', color:'#6E00C5', meaning:'Satisfação e percepção de valor — o lado atitudinal da experiência. Mede como as pessoas se sentem em relação ao produto.' },
+  'Engagement':   { label:'Engagement',   pt:'Engajamento',       bg:'#B2F4FF', color:'#0077B2', meaning:'Profundidade, frequência e intensidade de uso ao longo do tempo. Mostra se o produto fez parte da rotina das pessoas.' },
+  'Adoption':     { label:'Adoption',     pt:'Adoção',            bg:'#D6FAE8', color:'#087A3A', meaning:'Entrada de novos usuários em um produto ou feature dentro de um período. Avalia lançamentos e valor percebido logo de início.' },
+  'Retention':    { label:'Retention',    pt:'Retenção',          bg:'#FFF3D0', color:'#A06800', meaning:'Quantos usuários voltam e permanecem ativos ao longo do tempo. É um dos sinais mais fortes de valor recorrente.' },
+  'Task Success': { label:'Task Success', pt:'Sucesso na tarefa', bg:'#fcccf0', color:'#6b0b4f', meaning:'Eficácia e eficiência ao concluir tarefas — o lado comportamental da experiência. Mede se as pessoas conseguem fazer o que vieram fazer.' }
+};
+
+const METRICS = [
+  { id:'nps', abbr:'NPS', name:'Net Promoter Score', dim:'Happiness', behavioral:'Atitudinal', quant:'Quantitativa',
+    short:'Mede a lealdade e a propensão de recomendar o produto.',
+    context:'O NPS mede a probabilidade de um cliente recomendar a empresa ou produto a colegas e outras empresas, a partir da pergunta padrão: "Em uma escala de 0 a 10, o quanto você recomendaria [empresa/produto] a um colega?". Os respondentes são classificados em Promotores (notas 9–10), Neutros (7–8) e Detratores (0–6). Em B2B SaaS, funciona como termômetro de lealdade e saúde do relacionamento de longo prazo, sendo a métrica mais usada para reportar CX a boards e executivos — ainda que pesquisas recentes (Marketing Science Institute) mostrem que ele explica isoladamente pouca variância no gasto futuro do cliente, por isso deve ser combinado a métricas comportamentais.',
+    howWhen:'Use em pesquisas relacionais periódicas (ex.: trimestrais) ou após marcos relevantes da jornada. Evite disparar logo após um atrito pontual — ele mede a percepção geral, não um momento isolado.',
+    heartWhy:'Mede o sentimento geral de lealdade — o coração da dimensão Happiness.',
+    ranges:[{label:'Ruim',range:'< 0'},{label:'Abaixo da média',range:'0 a 20'},{label:'Média',range:'21 a 35'},{label:'Boa',range:'36 a 50'},{label:'Excelente / World Class',range:'> 50'}],
+    interpretLow:'Detratores superam Promotores, sinalizando:\n• Risco elevado de churn.\n• Boca a boca negativo.\n• Maior dificuldade de expansão (upsell).\n• CAC mais alto, já que a indicação orgânica cai.',
+    interpretHigh:'Forte lealdade e propensão à indicação espontânea — motor de crescimento orgânico (PLG/referral), geralmente associado a CAC mais baixo via indicações e menor atrito em renovações.',
+    business:[{label:'Churn',text:'Detratores têm 2–3x mais propensão a cancelar que Promotores; NPS em queda é um dos sinais mais citados em modelos preditivos de churn.'}],
+    formula:'NPS = % Promotores − % Detratores',
+    formulaNote:'Resultado entre −100 e +100. Clientes Neutros entram no denominador do cálculo percentual, mas não são somados nem subtraídos.',
+    vars:[{sym:'Promotores',desc:'Notas 9 e 10.'},{sym:'Neutros',desc:'Notas 7 e 8 — entram no denominador, mas não somam nem subtraem.'},{sym:'Detratores',desc:'Notas de 0 a 6.'}] },
+
+  { id:'csat', abbr:'CSAT', name:'Customer Satisfaction Score', dim:'Happiness', behavioral:'Atitudinal', quant:'Quantitativa',
+    short:'Satisfação imediata com uma interação ou feature específica.',
+    context:'O CSAT mede a satisfação do cliente com uma interação específica e recente — um chamado de suporte, um onboarding, uma feature — por meio da pergunta "Quão satisfeito você está com [X]?", normalmente em escala de 1 a 5. É a métrica operacional mais usada no dia a dia de Customer Success por ser acionável e vinculada a um touchpoint específico, ao contrário do NPS, que é relacional e de marca.',
+    howWhen:'Dispare logo após a interação avaliada (concluir o onboarding, finalizar uma tarefa). Pergunta típica: "Quão satisfeito você está com X?", em escala de 1 a 5.',
+    heartWhy:'Captura a satisfação percebida, o sinal mais direto de Happiness.',
+    ranges:[{label:'Ruim',range:'< 60%'},{label:'Abaixo da média',range:'60% a 70%'},{label:'Média',range:'70% a 78%'},{label:'Boa',range:'78% a 85%'},{label:'Excelente / World Class',range:'> 85–90%'}],
+    interpretLow:'Aponta fricção pontual recorrente — suporte lento, onboarding confuso, bug não resolvido — que, se não tratada, tende a se acumular e preceder o churn.',
+    interpretHigh:'Confirma que a experiência pontual entregou o valor esperado, reforçando a confiança contínua na marca e reduzindo o atrito psicológico da renovação.',
+    business:[{label:'Churn',text:'CSAT abaixo de 85% já correlaciona com maior risco de churn em B2B SaaS; funciona como leading indicator de insatisfação acumulada antes do cancelamento.'}],
+    formula:'CSAT (%) = (nº de respostas satisfeitas [topo da escala] ÷ nº total de respostas) × 100',
+    vars:[{sym:'Satisfeitas',desc:'Respostas no topo da escala (ex.: 4 e 5 em 1–5).'},{sym:'Total',desc:'Todas as respostas válidas coletadas.'}] },
+
+  { id:'ces', abbr:'CES', name:'Customer Effort Score', dim:'Happiness', behavioral:'Atitudinal', quant:'Quantitativa',
+    short:'Quanto esforço o usuário percebeu para concluir uma tarefa.',
+    context:'O CES mede o esforço percebido pelo cliente para resolver um problema, completar uma tarefa ou obter uma resposta, a partir de afirmações como "[Empresa] facilitou a resolução do meu problema", em escala de concordância de 1 a 7 (CES 2.0). Pesquisas do CEB/Gartner (2010) demonstraram que reduzir esforço é preditor de lealdade mais forte do que "encantar" o cliente, o que tornou o CES padrão em times de suporte e em fluxos de onboarding self-serve.',
+    howWhen:'Use logo após tarefas críticas (configurar, integrar, resolver um problema). Escala comum de 1 a 7, onde 7 significa muito fácil.',
+    heartWhy:'Esforço percebido é um forte preditor de satisfação e fidelidade.',
+    ranges:[{label:'Ruim',range:'< 3,5'},{label:'Abaixo da média',range:'3,5 a 4,4'},{label:'Média',range:'4,5 a 5,4'},{label:'Boa',range:'5,5 a 5,9'},{label:'Excelente / World Class',range:'≥ 6,0'}],
+    rangeNote:'Confirme sempre qual convenção sua ferramenta de pesquisa utiliza antes de comparar — existem duas convenções CES no mercado. Aqui usamos a mais atual e usada pela maioria: 1 = muito esforço, 7 = pouco esforço.',
+    interpretLow:'Alto esforço percebido: o usuário precisou lutar para concluir a tarefa, geralmente sinal de UI confusa, fluxo de suporte fragmentado entre canais ou falta de autoatendimento. Segundo o Gartner, 96% dos clientes com experiência de alto esforço consideram migrar para um concorrente.',
+    interpretHigh:'Esforço mínimo percebido: a fricção é baixa, o que aumenta a repetição de uso e a fidelidade. Segundo o mesmo estudo, 94% dos clientes com baixo esforço voltam a comprar/renovar.',
+    business:[{label:'Churn',text:'CES é, segundo o CEB/Gartner, um dos melhores preditores de churn de curto prazo — em muitos modelos, mais forte que o próprio NPS.'}],
+    formula:'CES = soma das notas ÷ nº de respondentes',
+    vars:[{sym:'Escala',desc:'1 = muito esforço · 7 = pouco esforço. Quanto maior, melhor.'},{sym:'Média',desc:'Soma das notas ÷ número de respondentes.'}] },
+
+  { id:'sus', abbr:'SUS', name:'System Usability Scale', dim:'Happiness', behavioral:'Atitudinal', quant:'Quantitativa',
+    short:'Usabilidade percebida do sistema em um índice de 0 a 100.',
+    context:'O SUS é um questionário padronizado de 10 itens (escala Likert de 1 a 5, alternando afirmações positivas e negativas) que produz uma pontuação única de usabilidade percebida, de 0 a 100. Criado por John Brooke em 1986, é hoje o instrumento de usabilidade mais usado e citado academicamente (mais de 1.300 artigos), por ser curto, validado e confiável mesmo com amostras pequenas — ideal para comparar versões de um produto ao longo do tempo ou contra concorrentes.',
+    howWhen:'Aplique em testes de usabilidade moderados ou em pesquisas após uso real. Os 10 itens alternam afirmações positivas e negativas em escala de 1 a 5.',
+    heartWhy:'Resume a percepção de usabilidade em um índice de satisfação comparável.',
+    ranges:[{label:'Ruim',range:'< 51 (grau F)'},{label:'Abaixo da média',range:'51 a 62 (grau D)'},{label:'Média',range:'62 a 72 (grau C, centro = 68)'},{label:'Boa',range:'72 a 80 (grau B)'},{label:'Excelente / World Class',range:'> 80 (grau A); 90+ excepcional'}],
+    rangeNote:'Faixas baseadas na escala curvada de notas de Sauro & Lewis (2016), construída a partir de 241 estudos industriais de usabilidade — a referência acadêmica mais robusta disponível para SUS.',
+    interpretLow:'Produto com problemas de usabilidade percebidos pelos próprios usuários — normalmente correlacionado com maior volume de tickets de suporte/treinamento e maior taxa de abandono, especialmente em modelos self-serve.',
+    interpretHigh:'Usabilidade percebida como intuitiva e confiável; produtos best-in-class de categoria (ex. Notion, Linear, Figma) tipicamente pontuam 73–85+.',
+    business:[{label:'Churn',text:'SUS abaixo de 68 está associado a maior abandono, principalmente em produtos self-serve sem suporte dedicado para compensar a fricção de uso.'}],
+    formula:'Itens ímpares (1,3,5,7,9): pontuação = resposta − 1. Itens pares (2,4,6,8,10): pontuação = 5 − resposta. SUS = (soma das 10 pontuações) × 2,5',
+    formulaNote:'Resultado final entre 0 e 100. Importante: 68 não significa "68% de satisfação" — é um score padronizado cujo valor médio histórico é 68.',
+    vars:[{sym:'Itens ímpares',desc:'Contribuição = (resposta − 1).'},{sym:'Itens pares',desc:'Contribuição = (5 − resposta).'},{sym:'Índice',desc:'Resultado de 0 a 100 — não é porcentagem.'}] },
+
+  { id:'tsr', abbr:'TSR', name:'Taxa de Sucesso em Tarefas', dim:'Task Success', behavioral:'Comportamental', quant:'Quantitativa',
+    short:'Proporção de usuários que concluem uma tarefa com sucesso.',
+    context:'Mede a porcentagem de usuários que completam com sucesso uma tarefa definida (ex.: configurar uma integração, gerar um relatório, convidar um membro do time). É a métrica central da dimensão de "efetividade" na norma ISO 9241-11 e é usada tanto em testes de usabilidade moderados quanto em analytics comportamental de produto em produção.',
+    howWhen:'Use em testes de usabilidade e na análise de funis reais. Defina antes o critério de sucesso — binário (concluiu / não concluiu) ou com sucesso parcial.',
+    heartWhy:'Sucesso observado na tarefa é a definição prática de Task Success.',
+    ranges:[{label:'Ruim',range:'< 50%'},{label:'Abaixo da média',range:'50% a 69%'},{label:'Média',range:'70% a 78%'},{label:'Boa',range:'79% a 89%'},{label:'Excelente / World Class',range:'≥ 90% (fluxos críticos)'}],
+    rangeNote:'Baseado na meta-análise de Jeff Sauro/MeasuringU sobre 1.189 tarefas em 115 estudos de usabilidade.',
+    interpretLow:'Indica barreira estrutural no fluxo — copy confusa, passos desnecessários, falta de feedback visual — que impede a conclusão da tarefa. É frequentemente o sintoma de UX mais caro, pois o usuário sequer atinge o valor central do produto.',
+    interpretHigh:'Fluxo bem desenhado, com baixa carga cognitiva. Fluxos críticos (ativação, checkout, upgrade de plano) devem buscar 90–100%, pois qualquer falha aqui tem impacto direto e imediato em receita.',
+    business:[{label:'Churn',text:'Fluxos críticos com TSR baixo (ex.: configuração inicial) são uma das causas mais diretas de churn precoce — o chamado "zero usage churn".'}],
+    formula:'TSR (%) = (nº de tarefas concluídas com sucesso ÷ nº total de tentativas) × 100',
+    formulaNote:'Pode ser medida como sucesso binário (1/0 por tentativa) ou sucesso parcial, quando há múltiplos caminhos válidos para o objetivo.',
+    vars:[{sym:'Sucesso',desc:'Tarefa concluída conforme o critério definido.'},{sym:'Tentativas',desc:'Total de tentativas observadas.'}] },
+
+  { id:'tot', abbr:'ToT', name:'Tempo de Tarefa', dim:'Task Success', behavioral:'Comportamental', quant:'Quantitativa',
+    short:'Tempo médio para concluir uma tarefa.',
+    context:'Mede quanto tempo um usuário leva para concluir uma tarefa específica — a dimensão de "eficiência" da norma ISO 9241-11. É complementar ao Task Success Rate: um usuário pode ter sucesso na tarefa, mas gastar tempo excessivo, o que também indica fricção relevante na experiência.',
+    howWhen:'Use para comparar fluxos (antes e depois de um redesenho) ou versões em teste A/B. Meça apenas tarefas concluídas com sucesso para não enviesar o resultado.',
+    heartWhy:'Eficiência temporal complementa a eficácia dentro de Task Success.',
+    ranges:[{label:'Ruim',range:'> 150% do tempo-alvo'},{label:'Abaixo da média',range:'120% a 150% do tempo-alvo'},{label:'Média',range:'100% a 120% do tempo-alvo'},{label:'Boa',range:'80% a 100% do tempo-alvo'},{label:'Excelente / World Class',range:'< 80% do tempo-alvo, baixa variância'}],
+    rangeNote:'O ToT NÃO possui benchmark universal de mercado — o tempo "bom" depende da complexidade da tarefa e do contexto de uso. A prática consolidada é o benchmarking relativo: comparar contra um tempo-alvo (baseline) interno, versões anteriores do produto ou concorrentes diretos.',
+    interpretLow:'Tempo muito acima do esperado indica fricção, retrabalho ou necessidade de ajuda externa (suporte/documentação) para concluir a tarefa, o que eleva o custo de servir o cliente.',
+    interpretHigh:'Tempo baixo e consistente indica fluxo intuitivo e passível de automação. Atenção: tempo extremamente baixo também pode sinalizar que o usuário pulou etapas importantes (ex. não revisou um formulário) — leia sempre em conjunto com Task Success Rate e Error Rate.',
+    business:[{label:'Conversão',text:'O tempo de ativação durante o trial (time-to-first-value) é um dos principais preditores de conversão trial→pago citados na literatura de PLG.'}],
+    formula:'Time on Task = tempo médio (ou mediano) entre o início e o evento de conclusão definido para a tarefa',
+    formulaNote:'Recomenda-se reportar a mediana (mais robusta a outliers) acompanhada do desvio padrão, para capturar tanto a velocidade quanto a consistência entre usuários.',
+    vars:[{sym:'Mediana',desc:'Tempo mediano de conclusão — mais robusto a outliers que a média.'},{sym:'Desvio padrão',desc:'Mede a consistência do tempo entre usuários.'}] },
+
+  { id:'er', abbr:'ER', name:'Taxa de Erros', dim:'Task Success', behavioral:'Comportamental', quant:'Quantitativa',
+    short:'Frequência de erros cometidos durante uma tarefa.',
+    context:'Mede a frequência com que usuários cometem erros ao tentar completar uma tarefa — sejam slips (erros motores/de execução, ex. clicar no botão errado) ou mistakes (erros de modelo mental, ex. não entender o que um botão faz). É a terceira métrica de efetividade da ISO 9241-11, complementando Task Success Rate e Time on Task.',
+    howWhen:'Use em testes de usabilidade e via analytics de produto. Defina o que conta como erro antes de medir, para garantir consistência.',
+    heartWhy:'Erros são o lado negativo do sucesso na tarefa.',
+    ranges:[{label:'Ruim',range:'> 3 erros/tarefa ou > 15% com erro crítico'},{label:'Abaixo da média',range:'2 a 3 erros por tarefa'},{label:'Média',range:'1 a 2 erros/tarefa (majoritariamente recuperáveis)'},{label:'Boa',range:'< 1 erro por tarefa, sem erros críticos'},{label:'Excelente / World Class',range:'~0 erros críticos; slips raros e autocorrigidos'}],
+    rangeNote:'Como no Time on Task, não existe um valor único de benchmark de mercado aceito para Error Rate — o nível aceitável depende da criticidade do fluxo. Categorize erros por severidade e defina tolerância específica por tipo de fluxo, em vez de comparar contra uma média setorial única.',
+    interpretLow:'Erro elevado aponta falhas de affordance, ausência de validação em tempo real ou desalinhamento entre o modelo mental do usuário e o sistema — gera retrabalho, tickets de suporte e perda de confiança.',
+    interpretHigh:'Sistema "à prova de erro" (forgiving design), com boa prevenção (validações, confirmações) e recuperação (undo, mensagens claras) — reduz custo operacional e aumenta a confiança do usuário em tarefas de risco (billing, permissões, dados sensíveis).',
+    formula:'Error Rate (%) = (nº de erros cometidos ÷ nº total de tentativas ou ações) × 100',
+    formulaNote:'Pode ser reportado como média de erros por tarefa ou como % de tentativas que resultaram em pelo menos um erro. Categorize sempre por severidade (recuperável vs. crítico/bloqueante).',
+    vars:[{sym:'Erros',desc:'Desvios do caminho ideal — slips (execução) e mistakes (modelo mental).'},{sym:'Tentativas',desc:'Total de tentativas ou ações observadas.'}] },
+
+  { id:'adoption', abbr:'AR', name:'Taxa de Adoção', dim:'Adoption', behavioral:'Comportamental', quant:'Quantitativa',
+    short:'Proporção de novos usuários que passam a usar o produto ou feature.',
+    context:'Mede a proporção da base de usuários ou contas cadastradas que efetivamente passou a usar o produto de forma recorrente após o cadastro/onboarding. É a métrica-base de saúde para modelos PLG e self-serve: responde "de todos que se cadastraram, quantos realmente usam o produto?" — sendo pré-condição para qualquer estratégia de retenção ou expansão de receita.',
+    howWhen:'Use ao lançar uma feature ou para acompanhar a entrada de novos usuários. Defina claramente o evento de valor que caracteriza "ativo".',
+    heartWhy:'Mede diretamente a entrada de novos usuários — núcleo de Adoption.',
+    ranges:[{label:'Ruim',range:'< 20%'},{label:'Abaixo da média',range:'20% a 40%'},{label:'Média',range:'40% a 60%'},{label:'Boa',range:'60% a 80%'},{label:'Excelente / World Class',range:'> 80%'}],
+    rangeNote:'Faixas consistentes entre Userpilot, Appcues e Userflow para B2B SaaS self-serve. Medido em uma janela definida (tipicamente 30, 60 ou 90 dias após o cadastro).',
+    interpretLow:'Aponta um (ou mais) dos três problemas clássicos de adoção:\n• Fricção de onboarding — usuário não consegue começar.\n• Fit ruim com o ICP — o produto não é para aquele tipo de usuário.\n• Ativação inicial fraca — completa o onboarding, mas não atinge o "momento aha".',
+    interpretHigh:'O produto entrega valor percebido rapidamente e o onboarding está bem desenhado — é pré-condição necessária (ainda que não suficiente) para qualquer estratégia subsequente de expansão de receita.',
+    business:[{label:'Churn',text:'Adoção baixa nos primeiros 30–90 dias é o preditor mais forte de churn precoce — contas que nunca ativam ("never activated").'}],
+    formula:'Product Adoption Rate (%) = (nº de usuários ativos ÷ nº total de usuários cadastrados) × 100',
+    formulaNote:'Medido em uma janela de tempo definida (tipicamente 30, 60 ou 90 dias após o cadastro), com critério explícito de "ativo" alinhado ao evento de valor central do produto.',
+    vars:[{sym:'Ativos',desc:'Usuários que atingiram o evento de valor na janela definida.'},{sym:'Cadastrados',desc:'Total de usuários ou contas cadastradas no período.'}] },
+
+  { id:'retention', abbr:'RR', name:'Taxa de Retenção', dim:'Retention', behavioral:'Comportamental', quant:'Quantitativa',
+    short:'Proporção de usuários que continuam ativos ao longo do tempo.',
+    context:'A Taxa de Retenção mede quantos usuários permanecem ativos de um período ao outro. É um dos sinais mais fortes de valor entregue de forma recorrente — em B2B SaaS, sustenta diretamente NRR e LTV.',
+    howWhen:'Acompanhe por coortes (ex.: retenção em D1, D7, D30). Compare coortes para avaliar o impacto de mudanças no produto.',
+    heartWhy:'Permanência ao longo do tempo é a essência de Retention.',
+    rangeNote:'A retenção é lida por coortes e por curva (D1/D7/D30), não por um número único — o platô importa mais que o valor absoluto. Compare coortes ao longo do tempo, calibrando contra o histórico do seu próprio produto e a cadência natural de uso.',
+    interpretLow:'Queda contínua sem platô indica falta de valor recorrente — os usuários não encontram razão para voltar após as primeiras sessões, geralmente sinal de ativação fraca ou fit ruim.',
+    interpretHigh:'Curva que estabiliza em um platô indica um núcleo de usuários que extrai valor recorrente — base saudável para crescimento e principal sustentação de receita recorrente.',
+    formula:'Retenção = (usuários ativos no fim ÷ usuários no início) × 100',
+    formulaNote:'Exclua do início os usuários adquiridos no meio do período para não diluir a coorte. Leia sempre a curva (platô) junto do valor pontual.',
+    vars:[{sym:'Ativos (fim)',desc:'Usuários ainda ativos ao final do período.'},{sym:'Início',desc:'Usuários no começo (exclua novos adquiridos no meio).'}] },
+
+  { id:'engagement', abbr:'FE', name:'Engajamento de Feature', dim:'Engagement', behavioral:'Comportamental', quant:'Quantitativa',
+    short:'Proporção de usuários elegíveis que usa uma feature core de forma recorrente.',
+    context:'Mede a proporção de usuários elegíveis que efetivamente usa uma funcionalidade específica — geralmente uma feature "core" — de forma recorrente, dentro de uma janela de tempo definida. Diferente do Product Adoption Rate (visão do produto como um todo), aqui o foco é granular: mede o engajamento profundo dentro do produto, não apenas a presença do usuário.',
+    howWhen:'Use após a adoção inicial, para entender o uso recorrente de uma feature core. Combine alcance (% de usuários) com frequência (usos por usuário ativo).',
+    heartWhy:'Profundidade e recorrência de uso definem Engagement.',
+    ranges:[{label:'Ruim',range:'< 10%'},{label:'Abaixo da média',range:'10% a 20%'},{label:'Média',range:'20% a 28% (média ~24,5%)'},{label:'Boa',range:'28% a 50%'},{label:'Excelente / World Class',range:'> 50%'}],
+    rangeNote:'Userpilot (547 empresas SaaS analisadas) reporta média de 24,5% e mediana de 16,5% para features core. Segmente sempre por plano, papel do usuário, tamanho de empresa e tempo de casa.',
+    interpretLow:'Indica um (ou mais) dos seguintes problemas:\n• Descoberta — o usuário não sabe que a feature existe.\n• UX — a feature é difícil de usar.\n• Relevância — a feature não resolve uma dor real daquele segmento de usuários.',
+    interpretHigh:'Feature efetivamente incorporada ao workflow do usuário — geralmente sinal de que está bem alinhada ao "core value" do produto e bem posicionada na jornada.',
+    business:[{label:'Churn',text:'Contas que usam apenas uma feature (mono-feature) apresentam churn mais alto que contas multi-feature — engajamento profundo reduz o risco de substituição por uma ferramenta concorrente pontual.'},{label:'Expansão',text:'Feature engagement é o principal sinal usado por times de Customer Success para identificar contas prontas para upsell/cross-sell.'}],
+    formula:'Feature Adoption Rate (%) = (nº de usuários que usaram a feature ÷ nº total de usuários elegíveis) × 100',
+    formulaNote:'Segmente sempre por plano, papel do usuário, tamanho de empresa e tempo de casa (tenure) — uma feature com 8% de adoção geral pode ter 45% entre power users, sem que isso seja um problema.',
+    vars:[{sym:'Usaram',desc:'Usuários que usaram a feature na janela definida.'},{sym:'Elegíveis',desc:'Usuários para quem a feature faz sentido / está disponível.'}] },
+
+  { id:'stickiness', abbr:'DAU/MAU', name:'Stickiness (Aderência)', dim:'Engagement', behavioral:'Comportamental', quant:'Quantitativa',
+    short:'Fração dos usuários ativos mensais que retorna diariamente.',
+    context:'Mede a frequência relativa de uso do produto: qual fração dos usuários ativos mensais (MAU) retorna diariamente (DAU). É um proxy de quão "habitual" ou embutido no fluxo de trabalho diário o produto se tornou. Métrica originada no universo consumer (popularizada pelo Facebook), adaptada para B2B SaaS com calibração de expectativa bem diferente — nem todo produto B2B precisa de uso diário para ser saudável (ex.: uma ferramenta de RH usada mensalmente para folha de pagamento).',
+    howWhen:'Use em produtos de uso recorrente. É menos relevante para produtos de uso esporádico por natureza (ex.: declaração anual).',
+    heartWhy:'Recorrência diária dentro do mês é um sinal clássico de Engagement.',
+    ranges:[{label:'Ruim',range:'< 10%'},{label:'Abaixo da média',range:'10% a 15%'},{label:'Média',range:'15% a 20%'},{label:'Boa',range:'20% a 30%'},{label:'Excelente / World Class',range:'> 30% (uso diário/mission-critical)'}],
+    rangeNote:'Métrica com maior divergência entre fontes — use a categoria e a cadência natural do seu produto para calibrar a meta com base em dados passados, não apenas a média setorial isolada.',
+    interpretLow:'Produto usado esporadicamente — pode ser saudável (se compatível com a cadência natural do caso de uso) ou sinal de baixo valor percebido; interprete sempre junto à frequência esperada do produto antes de qualquer conclusão.',
+    interpretHigh:'Produto incorporado à rotina diária de trabalho — geralmente associado a alta retenção e a um switching cost elevado (maior dificuldade de substituição por um concorrente).',
+    business:[{label:'Retenção',text:'Forte correlação positiva: produtos de uso diário tendem a reter significativamente melhor do que produtos de uso esporádico.'},{label:'Receita',text:'Uso diário consolida o produto como "sistema de registro" do cliente, reduzindo a elasticidade de preço nas renovações.'},{label:'Expansão',text:'Alto engajamento diário facilita a percepção de ROI necessária para sustentar conversas de expansão/upsell.'}],
+    formula:'Stickiness (DAU/MAU) (%) = (usuários ativos diários médios ÷ usuários ativos mensais) × 100',
+    formulaNote:'O critério de "ativo" deve se basear em uma ação de valor real (não apenas login), sob risco de inflar artificialmente o indicador.',
+    vars:[{sym:'DAU',desc:'Usuários ativos diários (média do período).'},{sym:'MAU',desc:'Usuários ativos mensais.'}] },
+
+  { id:'conversion', abbr:'CR', name:'Taxa de Conversão', dim:'Adoption', behavioral:'Comportamental', quant:'Quantitativa',
+    short:'Proporção de usuários que completam uma ação-alvo em uma etapa do funil.',
+    context:'Mede a proporção de usuários que completam uma ação-alvo definida em relação ao total que entrou naquele passo do funil. É uma métrica comportamental aplicável a qualquer fluxo mensurável: formulários, onboarding, CTAs, ativação de funcionalidades, etapas de configuração. Em B2B SaaS, serve para diagnóstico de atrito em pontos específicos da jornada e priorização de intervenções de design. O valor isolado é pouco informativo — o que importa é a comparação entre etapas do mesmo funil (onde o atrito é maior) e ao longo do tempo (impacto de mudanças de UX).',
+    howWhen:'Use em funis com objetivo claro. Analise etapa a etapa para localizar onde as pessoas abandonam o fluxo e ao longo do tempo para medir o impacto de mudanças.',
+    heartWhy:'Conversão de usuários na ação-alvo reflete Adoption e eficácia.',
+    ranges:[{label:'Ruim',range:'ToF < 0,5% · MoF < 10% · Ativação < 20%'},{label:'Abaixo da média',range:'ToF 0,5–1,5% · MoF 10–20% · Ativação 20–30%'},{label:'Média',range:'ToF 1,5–3% · MoF 20–40% · Ativação 30–45%'},{label:'Boa',range:'ToF 3–8% · MoF 40–60% · Ativação 45–60%'},{label:'Excelente / World Class',range:'ToF > 8–10% · MoF > 60% · Ativação > 60%'}],
+    rangeNote:'ToF (topo do funil) = entrada, ex.: visitante → cadastro. MoF (meio) = qualificação/interesse, ex.: lead → demo/MQL. Ativação = conclusão do onboarding ou chegada ao primeiro evento de valor no produto. A maior utilidade é a comparação relativa: etapa por etapa e ao longo do tempo.',
+    interpretLow:'Sinaliza atrito estrutural no ponto específico do funil:\n• CTA pouco visível ou ambíguo.\n• Formulário longo demais.\n• Fluxo com muitas etapas.\n• Falta de valor percebido no momento certo.\n• Carga cognitiva excessiva que leva o usuário a abandonar antes de completar a ação.',
+    interpretHigh:'O passo do funil está bem calibrado: a proposta de valor está clara, a ação solicitada é proporcional ao estágio de intenção do usuário, e a fricção de execução (formulário, fluxo, feedback visual) é adequada.',
+    business:[{label:'Churn',text:'Fluxos de onboarding com baixa conversão estão entre as causas mais diretas de abandono precoce e churn no primeiro ciclo de renovação.'},{label:'Retenção',text:'Conversão alta em etapas de ativação é um preditor comportamental robusto de retenção nos primeiros 30–90 dias.'},{label:'Receita',text:'Cada ponto percentual de melhora em etapas críticas tem efeito composto nas etapas seguintes, amplificando o impacto na receita.'},{label:'LTV',text:'A velocidade com que o usuário chega ao valor (time-to-value) é um dos maiores preditores de LTV na literatura de produto.'}],
+    formula:'Conversion Rate (%) = (usuários que completaram a ação-alvo ÷ total de usuários que entraram na etapa) × 100',
+    formulaNote:'Antes de qualquer benchmark, defina com precisão: (1) o denominador; (2) o numerador — qual evento exato configura a conversão; (3) a janela de tempo. Mudar essas definições invalida qualquer comparação histórica.',
+    vars:[{sym:'Converteram',desc:'Usuários que completaram a ação-alvo do funil.'},{sym:'Entraram',desc:'Total de usuários que entraram naquela etapa.'}] }
+];
+
+// ─── NAVIGATION ─────────────────────────────────────────────────────────────
+
+let currentView = 'home';
+let currentMetric = null;
+
+function navigate(view, metricId) {
+  // Deactivate all views
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  currentView = view;
+
+  const activeNav = view === 'detail' ? 'metrics' : view;
+  const navEl = document.getElementById('nav-' + activeNav);
+  if (navEl) navEl.classList.add('active');
+
+  if (view === 'detail' && metricId) {
+    currentMetric = METRICS.find(m => m.id === metricId);
+    renderDetail(currentMetric);
+    document.getElementById('view-detail').classList.add('active');
+  } else {
+    document.getElementById('view-' + view).classList.add('active');
+  }
+
+  // Reset tab to contexto when opening detail
+  if (view === 'detail') {
+    switchTab('contexto', document.querySelector('.tab-btn'));
+  }
+
+  document.getElementById('main-content').scrollTop = 0;
+}
+
+// ─── METRICS GRID ───────────────────────────────────────────────────────────
+
+function renderMetricsGrid(metrics) {
+  const grid = document.getElementById('metrics-grid');
+  if (!metrics.length) {
+    grid.innerHTML = '<div class="empty-state">Nenhuma métrica encontrada.</div>';
+    return;
+  }
+  grid.innerHTML = metrics.map(m => {
+    const d = DIM[m.dim];
+    return `
+      <div class="metric-card" onclick="navigate('detail','${m.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')navigate('detail','${m.id}')">
+        <div class="metric-card-top">
+          <span class="abbr-tag">${m.abbr}</span>
+          <span class="dim-pill" style="background:${d.bg};color:${d.color};">${d.label}</span>
+        </div>
+        <div>
+          <div class="metric-card-name">${m.name}</div>
+          <div class="metric-card-desc">${m.short}</div>
+        </div>
+        <div class="metric-card-bottom">
+          <div class="meta-pills">
+            <span class="meta-pill">${m.behavioral}</span>
+            <span class="meta-pill">${m.quant}</span>
+          </div>
+          <span class="see-detail">Ver detalhes →</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function filterMetrics() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const cat = document.getElementById('filter-select').value;
+  const filtered = METRICS.filter(m => {
+    const catOk = cat === 'all' || m.dim === cat;
+    const qOk = !q || (m.name + ' ' + m.abbr + ' ' + m.short + ' ' + m.dim).toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+  renderMetricsGrid(filtered);
+}
+
+// ─── DETAIL ─────────────────────────────────────────────────────────────────
+
+function renderDetail(m) {
+  const d = DIM[m.dim];
+
+  // Header
+  document.getElementById('detail-abbr').textContent = m.abbr;
+  document.getElementById('detail-name').textContent = m.name;
+  document.getElementById('detail-short').textContent = m.short;
+  document.getElementById('detail-pills').innerHTML = `
+    <span class="heart-badge-pill" style="background:${d.bg};color:${d.color};">HEART · ${d.label}</span>
+    <span class="type-pill">${m.behavioral}</span>
+    <span class="type-pill">${m.quant}</span>`;
+
+  // Contexto tab
+  document.getElementById('ctx-context').textContent = m.context;
+  document.getElementById('ctx-howwhen').textContent = m.howWhen || '';
+  const badge = document.getElementById('ctx-heart-badge');
+  badge.textContent = d.label.charAt(0);
+  badge.style.background = d.bg;
+  badge.style.color = d.color;
+  document.getElementById('ctx-heart-name').textContent = d.label;
+  document.getElementById('ctx-heart-pt').textContent = d.pt;
+  document.getElementById('ctx-heart-meaning').textContent = d.meaning;
+  document.getElementById('ctx-heart-why').textContent = m.heartWhy || '';
+
+  // Faixas tab
+  let faixasHTML = '';
+
+  if (m.ranges && m.ranges.length) {
+    faixasHTML += `
+      <div>
+        <div class="section-label" style="margin-bottom:16px;">Faixas de referência</div>
+        <div class="range-table">
+          <div class="range-table-head">
+            <div class="range-table-head-cell">Classificação</div>
+            <div class="range-table-head-cell">Faixa de referência</div>
+          </div>
+          ${m.ranges.map(r => `
+            <div class="range-row">
+              <div class="range-label">${r.label}</div>
+              <div class="range-val">${r.range}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  if (m.rangeNote) {
+    faixasHTML += `
+      <div class="range-note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:1px;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="#A06800"></path></svg>
+        <span class="range-note-text">${m.rangeNote}</span>
+      </div>`;
+  }
+
+  if (m.interpretLow || m.interpretHigh) {
+    faixasHTML += `
+      <div>
+        <div class="section-label" style="margin-bottom:16px;">Interpretação dos resultados</div>
+        <div class="interpret-grid">
+          ${m.interpretLow ? `<div class="interpret-low"><div class="interpret-title">Resultado baixo significa</div><p class="interpret-text">${m.interpretLow}</p></div>` : ''}
+          ${m.interpretHigh ? `<div class="interpret-high"><div class="interpret-title">Resultado alto significa</div><p class="interpret-text">${m.interpretHigh}</p></div>` : ''}
+        </div>
+      </div>`;
+  }
+
+  if (m.business && m.business.length) {
+    faixasHTML += `
+      <div>
+        <div class="section-label" style="margin-bottom:16px;">Relação com métricas de negócio</div>
+        <div class="business-list">
+          ${m.business.map(b => `
+            <div class="business-item">
+              <span class="business-label">${b.label}</span>
+              <span class="business-text">${b.text}</span>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  faixasHTML += `
+    <div class="market-alert">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:2px;"><path d="M12 3.2c.5 0 .96.27 1.2.7l8.1 14.2a1.4 1.4 0 0 1-1.2 2.1H3.9a1.4 1.4 0 0 1-1.2-2.1L10.8 3.9c.24-.43.7-.7 1.2-.7z" fill="#F5B82E"></path><path d="M12 9v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.15" fill="#fff"></circle></svg>
+      <div>
+        <div class="market-alert-title">Referência de mercado</div>
+        <p class="market-alert-text">Trate as faixas como referência de mercado — calibre sempre contra o baseline do seu produto e leia a tendência ao longo do tempo, não só o valor absoluto.</p>
+      </div>
+    </div>`;
+
+  document.getElementById('faixas-content').innerHTML = faixasHTML;
+
+  // Fórmula tab
+  document.getElementById('formula-code').textContent = m.formula || '';
+  const noteBox = document.getElementById('formula-note-box');
+  const noteText = document.getElementById('formula-note-text');
+  if (m.formulaNote) {
+    noteText.textContent = m.formulaNote;
+    noteBox.style.display = 'block';
+  } else {
+    noteBox.style.display = 'none';
+  }
+  document.getElementById('vars-list').innerHTML = (m.vars || []).map(v => `
+    <div class="var-row">
+      <span class="var-sym">${v.sym}</span>
+      <span class="var-desc">${v.desc}</span>
+    </div>`).join('');
+}
+
+// ─── TABS ───────────────────────────────────────────────────────────────────
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+
+  // Find which tab button was clicked (may be null on programmatic call)
+  const allBtns = document.querySelectorAll('.tab-btn');
+  const tabIds = ['contexto', 'faixas', 'formula'];
+  const idx = tabIds.indexOf(tabId);
+  if (idx >= 0 && allBtns[idx]) allBtns[idx].classList.add('active');
+
+  const panel = document.getElementById('tab-' + tabId);
+  if (panel) panel.classList.add('active');
+  document.getElementById('main-content').scrollTop = 0;
+}
+
+// ─── INIT ───────────────────────────────────────────────────────────────────
+
+renderMetricsGrid(METRICS);
+</script>
+</body>
+</html>
